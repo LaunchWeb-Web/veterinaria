@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clínica Veterinaria Amigos | Cuidamos a tu mejor amigo</title>
+    <!-- Google Fonts: Nunito is rounded, friendly and professional -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-white: #ffffff;
+            --bg-light: #fafafa;
+            --primary-green: #4caf7d;
+            --primary-green-hover: #3e8e64;
+            --accent-orange: #ff8c42;
+            --accent-orange-hover: #e67a35;
+            --emergency-red: #f05454;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --font-main: 'Nunito', sans-serif;
+            --radius-md: 16px;
+            --radius-lg: 32px;
+            --radius-pill: 50px;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+            --shadow-md: 0 8px 15px rgba(76, 175, 125, 0.1);
+            --shadow-orange: 0 8px 15px rgba(255, 140, 66, 0.2);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-white);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            font-size: 16px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Subtle Paw Print Pattern */
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 38c-7 0-13 5-13 12 0 1.5.3 3 .8 4.2h24.4c.5-1.2.8-2.7.8-4.2 0-7-6-12-13-12zm-12-6c-3 0-5.5 2.5-5.5 5.5S15 43 18 43s5.5-2.5 5.5-5.5S21 32 18 32zm24 0c-3 0-5.5 2.5-5.5 5.5S39 43 42 43s5.5-2.5 5.5-5.5S45 32 42 32zm-12-12c-3.5 0-6.5 3-6.5 6.5S26.5 33 30 33s6.5-3 6.5-6.5S33.5 20 30 20z' fill='%234caf7d' fill-opacity='0.03' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-weight: 800; color: var(--primary-green); }
+        
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        
+        img { max-width: 100%; height: auto; display: block; border-radius: var(--radius-md); }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i { color: var(--accent-orange); font-size: 1.8rem; }
+
+        .menu-btn {
+            background: none;
+            border: none;
+            color: var(--primary-green);
+            font-size: 1.8rem;
+            cursor: pointer;
+            min-height: 48px;
+            min-width: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            position: fixed;
+            top: 70px;
+            left: -100%;
+            width: 100%;
+            height: calc(100vh - 70px);
+            background-color: var(--bg-white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 2rem;
+            transition: 0.3s ease-in-out;
+            gap: 1.5rem;
+            overflow-y: auto;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-links.active { left: 0; }
+
+        .nav-links a {
+            color: var(--text-main);
+            font-weight: 700;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+
+        .nav-links a:hover { color: var(--accent-orange); }
+
+        .nav-btn {
+            background-color: var(--accent-orange) !important;
+            color: var(--bg-white) !important;
+            padding: 0 1.5rem;
+            border-radius: var(--radius-pill);
+            margin-top: 1rem;
+            width: auto !important;
+        }
+
+        /* Emergency Sticky Bar */
+        .emergency-bar {
+            background-color: var(--emergency-red);
+            color: white;
+            text-align: center;
+            padding: 0.5rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1001;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .emergency-bar a {
+            background: white;
+            color: var(--emergency-red);
+            padding: 0.2rem 0.8rem;
+            border-radius: var(--radius-pill);
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            min-height: 36px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 2rem;
+            min-height: 48px;
+            font-weight: 800;
+            border-radius: var(--radius-pill);
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-green);
+            color: var(--bg-white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(76, 175, 125, 0.2);
+        }
+
+        .btn-orange {
+            background-color: var(--accent-orange);
+            color: var(--bg-white);
+            box-shadow: var(--shadow-orange);
+        }
+
+        .btn-orange:hover {
+            background-color: var(--accent-orange-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 140, 66, 0.3);
+        }
+        
+        .btn-outline {
+            background-color: var(--bg-white);
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-green);
+            color: var(--bg-white);
+        }
+
+        /* Sections */
+        section { padding: 5rem 1.5rem; }
+        .bg-light { background-color: var(--bg-light); }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-green);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Hero */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding-top: 100px; /* Accounts for nav + emergency bar */
+            background: linear-gradient(rgba(255,255,255,0.8), rgba(255,255,255,0.9)), url('https://images.unsplash.com/photo-1583337130417-3346a1be7dee?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--primary-green);
+        }
+        
+        .hero-title span { color: var(--accent-orange); }
+
+        .hero-tagline {
+            font-size: 1.2rem;
+            color: var(--text-main);
+            margin-bottom: 2.5rem;
+            font-weight: 600;
+            max-width: 600px;
+        }
+
+        .hero-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        /* Booking Form */
+        .booking-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            max-width: 800px;
+            margin: 0 auto;
+            border: 2px solid #f0f0f0;
+        }
+
+        .form-grid { display: grid; gap: 1.5rem; }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            min-height: 48px;
+            padding: 0 1rem;
+            background-color: var(--bg-light);
+            border: 2px solid #e0e0e0;
+            border-radius: var(--radius-md);
+            font-family: var(--font-main);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-green);
+            background-color: var(--bg-white);
+        }
+
+        #booking-success {
+            display: none;
+            text-align: center;
+            padding: 3rem 1rem;
+            background-color: #e8f5e9;
+            border-radius: var(--radius-lg);
+            border: 2px solid var(--primary-green);
+            animation: fadeIn 0.5s;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-green);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-orange);
+            margin-bottom: 1rem;
+            background: #fff3e0;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .service-card h3 { margin-bottom: 0.5rem; font-size: 1.3rem; }
+        .service-card p { color: var(--text-muted); margin-bottom: 1rem; font-size: 0.95rem; }
+        .service-price {
+            font-weight: 800;
+            color: var(--primary-green);
+            background: #e8f5e9;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-pill);
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+
+        /* Vets Team */
+        .team-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .vet-card {
+            background: var(--bg-white);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border: 1px solid #f0f0f0;
+        }
+
+        .vet-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 4px solid var(--accent-orange);
+            border-radius: 0;
+        }
+
+        .vet-info { padding: 1.5rem; }
+        .vet-info h3 { margin-bottom: 0.2rem; font-size: 1.4rem; }
+        .vet-spec { color: var(--accent-orange); font-weight: 700; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        .vet-exp { font-size: 0.85rem; color: #888; margin-bottom: 1rem; }
+        .vet-bio { color: var(--text-muted); font-size: 0.95rem; }
+
+        /* Pet Care Tips (Blog) */
+        .tips-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .tip-card {
+            background: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border: 2px solid #f0f0f0;
+        }
+
+        .tip-icon {
+            font-size: 2rem;
+            color: var(--primary-green);
+            background: #e8f5e9;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+        }
+
+        .tip-content h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+        .tip-content p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; }
+        .read-more { color: var(--accent-orange); font-weight: 700; display: inline-flex; align-items: center; gap: 0.3rem; }
+        .read-more:hover { color: var(--accent-orange-hover); }
+
+        /* Products Shop */
+        .shop-grid {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .product-card {
+            background: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border: 2px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin: 0 auto 1rem auto;
+        }
+
+        .product-card h4 { font-size: 1rem; margin-bottom: 0.5rem; color: var(--text-main); }
+        .product-price { font-weight: 800; color: var(--primary-green); font-size: 1.2rem; margin-bottom: 1rem; }
+        
+        .product-btn {
+            background: #25D366;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            min-height: 40px;
+            width: 100%;
+        }
+
+        /* Testimonials */
+        .carousel-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 2rem 0;
+        }
+
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .testimonial-card {
+            min-width: 100%;
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            text-align: center;
+            border: 2px solid #f0f0f0;
+        }
+
+        .testi-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: -50px auto 1rem auto;
+            border: 4px solid var(--bg-white);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stars { color: #fbc02d; margin-bottom: 1rem; font-size: 1.2rem; }
+        .quote { font-style: italic; color: var(--text-main); margin-bottom: 1.5rem; }
+        .owner-name { font-weight: 800; color: var(--primary-green); }
+
+        .carousel-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .carousel-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* Emergency Section */
+        #urgencias {
+            background-color: var(--emergency-red);
+            color: white;
+            text-align: center;
+        }
+        
+        #urgencias .section-title, #urgencias .section-subtitle { color: white; }
+        
+        .emergency-box {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            max-width: 600px;
+            margin: 0 auto;
+            border: 2px dashed rgba(255,255,255,0.5);
+        }
+        
+        .emergency-box i { font-size: 4rem; margin-bottom: 1rem; }
+        .emergency-box h3 { color: white; font-size: 2rem; margin-bottom: 0.5rem; }
+        .emergency-box p { font-size: 1.2rem; margin-bottom: 1.5rem; font-weight: 600; }
+
+        /* Contact */
+        .contact-grid { display: grid; gap: 3rem; }
+
+        .contact-card {
+            background: var(--bg-white);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border: 2px solid #f0f0f0;
+        }
+
+        .contact-card i {
+            color: var(--bg-white);
+            font-size: 1.5rem;
+            background: var(--accent-orange);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            width: 56px;
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-details h4 { margin-bottom: 0.2rem; font-size: 1.1rem; color: var(--primary-green); }
+        .contact-details p { color: var(--text-muted); font-size: 0.95rem; font-weight: 600; }
+
+        .map-container {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            height: 350px;
+            border: 4px solid var(--bg-white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-green);
+            color: white;
+            padding: 3rem 1.5rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-social a {
+            color: var(--primary-green);
+            background: white;
+            font-size: 1.2rem;
+            min-height: 48px;
+            min-width: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .footer-social a:hover {
+            transform: scale(1.1);
+            background: var(--accent-orange);
+            color: white;
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Media Queries */
+        @media (min-width: 768px) {
+            .hero-title { font-size: 4rem; }
+            .hero-btns { flex-direction: row; max-width: none; justify-content: center; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .team-grid { grid-template-columns: repeat(2, 1fr); }
+            .tips-grid { grid-template-columns: repeat(2, 1fr); }
+            .shop-grid { grid-template-columns: repeat(4, 1fr); }
+            .contact-grid { grid-template-columns: 1fr 1fr; }
+            .form-grid { grid-template-columns: 1fr 1fr; }
+            .form-group.full-width { grid-column: 1 / -1; }
+        }
+
+        @media (min-width: 1280px) {
+            section { padding: 6rem 5rem; max-width: 1400px; margin: 0 auto; }
+            nav { padding: 1rem 5rem; }
+            .menu-btn { display: none; }
+            .nav-links {
+                position: static;
+                flex-direction: row;
+                height: auto;
+                background: transparent;
+                width: auto;
+                padding-top: 0;
+                box-shadow: none;
+            }
+            .nav-links a { width: auto; font-size: 1rem; }
+            .nav-btn { margin-top: 0; }
+            .services-grid { grid-template-columns: repeat(4, 1fr); }
+            .team-grid { grid-template-columns: repeat(4, 1fr); }
+            .tips-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Emergency Sticky Bar -->
+    <div class="emergency-bar">
+        <span><i class="fas fa-exclamation-circle"></i> URGENCIAS 24 HS: (011) 4555-9999</span>
+        <a href="https://wa.me/5491145559999" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Urgencia</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav>
+        <a href="#home" class="logo"><i class="fas fa-paw"></i> Amigos</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="#home" class="nav-item">Inicio</a>
+            <a href="#servicios" class="nav-item">Servicios</a>
+            <a href="#equipo" class="nav-item">Veterinarios</a>
+            <a href="#tienda" class="nav-item">Pet Shop</a>
+            <a href="#contacto" class="nav-item">Contacto</a>
+            <a href="#turnos" class="btn btn-orange nav-btn nav-item">Reservar Turno</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home">
+        <h1 class="hero-title reveal">Cuidamos a tu<br><span>mejor amigo</span></h1>
+        <p class="hero-tagline reveal">Clínica veterinaria integral con amor, tecnología y dedicación para que tus mascotas vivan felices y saludables.</p>
+        <div class="hero-btns reveal">
+            <a href="#turnos" class="btn btn-orange"><i class="far fa-calendar-check"></i> Reservar Turno</a>
+            <a href="#servicios" class="btn btn-primary"><i class="fas fa-stethoscope"></i> Ver Servicios</a>
+        </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="turnos" class="bg-light">
+        <h2 class="section-title reveal">Reserva tu Turno</h2>
+        <p class="section-subtitle reveal">Rápido, fácil y sin esperas. ¡Te estamos esperando!</p>
+
+        <div class="booking-card reveal">
+            <form id="bookingForm" onsubmit="handleBooking(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Tu Nombre y Apellido</label>
+                        <input type="text" class="form-control" required placeholder="Ej: Ana Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label>Tu Teléfono / Celular</label>
+                        <input type="tel" class="form-control" required placeholder="+54 9 11...">
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre de la Mascota</label>
+                        <input type="text" class="form-control" required placeholder="Ej: Firulais">
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de Mascota</label>
+                        <select class="form-control" required>
+                            <option value="">Selecciona...</option>
+                            <option value="perro">Perro 🐶</option>
+                            <option value="gato">Gato 🐱</option>
+                            <option value="ave">Ave 🦜</option>
+                            <option value="exotico">Exótico / Otro 🐢</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Raza / Edad (Aprox)</label>
+                        <input type="text" class="form-control" placeholder="Ej: Caniche, 3 años">
+                    </div>
+                    <div class="form-group">
+                        <label>Motivo de la Visita</label>
+                        <select class="form-control" required>
+                            <option value="">Selecciona...</option>
+                            <option value="consulta">Consulta General</option>
+                            <option value="vacuna">Vacunación / Desparasitación</option>
+                            <option value="peluqueria">Peluquería / Baño</option>
+                            <option value="especialista">Interconsulta Especialista</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Preferida</label>
+                        <input type="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horario Preferido</label>
+                        <select class="form-control" required>
+                            <option value="">Selecciona...</option>
+                            <option value="manana">Mañana (9:00 - 13:00)</option>
+                            <option value="tarde">Tarde (14:00 - 19:00)</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 2rem;">Confirmar Solicitud de Turno</button>
+            </form>
+
+            <div id="booking-success">
+                <i class="fas fa-heart" style="font-size: 3rem; color: var(--accent-orange); margin-bottom: 1rem;"></i>
+                <h3 style="font-size: 1.8rem; margin-bottom: 0.5rem;">¡Turno Solicitado!</h3>
+                <p style="font-weight: 700; color: var(--text-muted);">Nos contactaremos a la brevedad por WhatsApp para confirmarte el horario exacto.</p>
+                <button onclick="resetForm()" class="btn btn-outline" style="margin-top: 1.5rem;">Solicitar otro turno</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="servicios">
+        <h2 class="section-title reveal">Nuestros Servicios</h2>
+        <p class="section-subtitle reveal">Cuidado integral en todas las etapas de su vida</p>
+
+        <div class="services-grid">
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-stethoscope"></i></div>
+                <h3>Consulta General</h3>
+                <p>Revisión clínica completa, diagnóstico y tratamiento preventivo.</p>
+                <div class="service-price">Desde $5.000</div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-syringe"></i></div>
+                <h3>Vacunación</h3>
+                <p>Calendario oficial, desparasitación y certificados de salud.</p>
+                <div class="service-price">Depende vacuna</div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-hand-holding-medical"></i></div>
+                <h3>Cirugías</h3>
+                <p>Quirófano equipado con anestesia inhalatoria y monitoreo multiparamétrico.</p>
+                <div class="service-price">Previa evaluación</div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-cut"></i></div>
+                <h3>Peluquería Canina</h3>
+                <p>Baños terapéuticos, cortes de raza y corte de uñas con trato amoroso.</p>
+                <div class="service-price">Desde $4.500</div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-ambulance"></i></div>
+                <h3>Urgencias 24hs</h3>
+                <p>Atención crítica permanente, oxígeno y estabilización inmediata.</p>
+                <div class="service-price">Consultar valor</div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-x-ray"></i></div>
+                <h3>Radiografías</h3>
+                <p>Diagnóstico por imágenes digitales en el momento y ecografías.</p>
+                <div class="service-price">Desde $7.000</div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-microscope"></i></div>
+                <h3>Análisis Clínicos</h3>
+                <p>Laboratorio propio para resultados de sangre y orina en minutos.</p>
+                <div class="service-price">Según panel</div>
+            </div>
+            <div class="service-card reveal">
+                <div class="service-icon"><i class="fas fa-bed"></i></div>
+                <h3>Internación</h3>
+                <p>Áreas separadas para perros y gatos, climatizadas y monitoreadas.</p>
+                <div class="service-price">Por día / complejidad</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vets Team -->
+    <section id="equipo" class="bg-light">
+        <h2 class="section-title reveal">Conocé al Equipo</h2>
+        <p class="section-subtitle reveal">Profesionales apasionados por el bienestar animal</p>
+
+        <div class="team-grid">
+            <div class="vet-card reveal">
+                <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=400&auto=format&fit=crop" alt="Dr. Marcos" class="vet-img">
+                <div class="vet-info">
+                    <h3>Dr. Marcos Rossi</h3>
+                    <div class="vet-spec">Director Médico - Cirugía</div>
+                    <div class="vet-exp">15 años de experiencia</div>
+                    <p class="vet-bio">Especialista en cirugías de tejidos blandos. Su perra "Lola" es la jefa de seguridad de la clínica.</p>
+                </div>
+            </div>
+            <div class="vet-card reveal">
+                <img src="https://images.unsplash.com/photo-1594824436951-7f12bc505dc2?q=80&w=400&auto=format&fit=crop" alt="Dra. Laura" class="vet-img">
+                <div class="vet-info">
+                    <h3>Dra. Laura Gómez</h3>
+                    <div class="vet-spec">Medicina Felina</div>
+                    <div class="vet-exp">8 años de experiencia</div>
+                    <p class="vet-bio">Apasionada por los gatos. Logra que hasta el michi más gruñón se relaje en consulta.</p>
+                </div>
+            </div>
+            <div class="vet-card reveal">
+                <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?q=80&w=400&auto=format&fit=crop" alt="Dr. Diego" class="vet-img">
+                <div class="vet-info">
+                    <h3>Dr. Diego Silva</h3>
+                    <div class="vet-spec">Animales Exóticos</div>
+                    <div class="vet-exp">10 años de experiencia</div>
+                    <p class="vet-bio">El experto en aves, reptiles y pequeños mamíferos. Siempre dispuesto a enseñar sobre su cuidado.</p>
+                </div>
+            </div>
+            <div class="vet-card reveal">
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?q=80&w=400&auto=format&fit=crop" alt="Lic. Sofia" class="vet-img">
+                <div class="vet-info">
+                    <h3>Lic. Sofía Paz</h3>
+                    <div class="vet-spec">Estilista y Peluquera</div>
+                    <div class="vet-exp">5 años de experiencia</div>
+                    <p class="vet-bio">Hace que cada mascota salga oliendo a bebé y luciendo su mejor look con total paciencia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips (Blog) -->
+    <section id="tips">
+        <h2 class="section-title reveal">Consejos Perrunos y Gatunos</h2>
+        <p class="section-subtitle reveal">Aprende más sobre cómo cuidar a tu mascota</p>
+
+        <div class="tips-grid">
+            <div class="tip-card reveal">
+                <i class="fas fa-bone tip-icon"></i>
+                <div class="tip-content">
+                    <h3>Nutrición Ideal</h3>
+                    <p>Descubre qué alimentos humanos son tóxicos para ellos y cómo elegir el mejor balanceado según su edad.</p>
+                    <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="tip-card reveal">
+                <i class="fas fa-shield-cat tip-icon"></i>
+                <div class="tip-content">
+                    <h3>Calendario de Vacunas</h3>
+                    <p>La prevención es la mejor medicina. Conoce las vacunas obligatorias para cachorros y adultos.</p>
+                    <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="tip-card reveal">
+                <i class="fas fa-sun tip-icon"></i>
+                <div class="tip-content">
+                    <h3>Golpe de Calor</h3>
+                    <p>Señales de alerta y qué hacer rápidamente si tu perro sufre un golpe de calor en verano.</p>
+                    <a href="#" class="read-more">Leer más <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="tienda" class="bg-light">
+        <h2 class="section-title reveal">Pet Shop y Farmacia</h2>
+        <p class="section-subtitle reveal">Todo lo que necesitan, envíos a domicilio</p>
+
+        <div class="shop-grid">
+            <div class="product-card reveal">
+                <img src="https://images.unsplash.com/photo-1589924691995-400dc9ce8cee?q=80&w=400&auto=format&fit=crop" alt="Alimento Premium" class="product-img">
+                <div>
+                    <h4>Alimento Premium Perro Adulto 15kg</h4>
+                    <div class="product-price">$18.500</div>
+                    <a href="https://wa.me/5491100000000" target="_blank" class="product-btn"><i class="fab fa-whatsapp"></i> Pedir</a>
+                </div>
+            </div>
+            <div class="product-card reveal">
+                <img src="https://images.unsplash.com/photo-1623366302587-b25efec545bc?q=80&w=400&auto=format&fit=crop" alt="Juguetes" class="product-img">
+                <div>
+                    <h4>Kong Original para Morder</h4>
+                    <div class="product-price">$6.200</div>
+                    <a href="https://wa.me/5491100000000" target="_blank" class="product-btn"><i class="fab fa-whatsapp"></i> Pedir</a>
+                </div>
+            </div>
+            <div class="product-card reveal">
+                <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=400&auto=format&fit=crop" alt="Correa" class="product-img">
+                <div>
+                    <h4>Correa Retráctil 5 Metros</h4>
+                    <div class="product-price">$5.400</div>
+                    <a href="https://wa.me/5491100000000" target="_blank" class="product-btn"><i class="fab fa-whatsapp"></i> Pedir</a>
+                </div>
+            </div>
+            <div class="product-card reveal">
+                <img src="https://images.unsplash.com/photo-1584017911766-d451b3d0e843?q=80&w=400&auto=format&fit=crop" alt="Pipeta" class="product-img">
+                <div>
+                    <h4>Pipeta Antipulgas/Garrapatas (Gatos)</h4>
+                    <div class="product-price">$3.800</div>
+                    <a href="https://wa.me/5491100000000" target="_blank" class="product-btn"><i class="fab fa-whatsapp"></i> Pedir</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emergency Prominent Section -->
+    <section id="urgencias">
+        <h2 class="section-title reveal">¿Emergencia Médica?</h2>
+        <p class="section-subtitle reveal">Estamos aquí las 24 horas, los 365 días del año</p>
+        
+        <div class="emergency-box reveal">
+            <i class="fas fa-ambulance"></i>
+            <h3>(011) 4555-9999</h3>
+            <p>Llamanos inmediatamente ante cualquier accidente o síntoma agudo grave.</p>
+            <a href="https://wa.me/5491145559999" target="_blank" class="btn btn-outline" style="background: white; color: var(--emergency-red); border: none;"><i class="fab fa-whatsapp"></i> Chat de Urgencia</a>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonios">
+        <h2 class="section-title reveal">Pacientes Felices</h2>
+        <p class="section-subtitle reveal">Historias de amor de nuestros clientes de 4 patas</p>
+
+        <div class="carousel-container reveal">
+            <div class="carousel-track" id="reviewTrack">
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?q=80&w=200&auto=format&fit=crop" alt="Perro Beagle" class="testi-img">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="quote">"Salvaron a mi perro Milo cuando se tragó un juguete. La cirugía fue impecable y la internación super amorosa. Me mandaban fotos todos los días para que me quede tranquila."</p>
+                    <div class="owner-name">- Familia de Milo</div>
+                </div>
+                <div class="testimonial-card">
+                    <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=200&auto=format&fit=crop" alt="Gato Naranja" class="testi-img">
+                    <div class="stars">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="quote">"La Dra. Laura tiene un don con los gatos. Romeo nunca se dejaba revisar, pero acá lo tratan con tanto cariño que hasta ronronea en la consulta."</p>
+                    <div class="owner-name">- Juana y Romeo</div>
+                </div>
+            </div>
+            <div class="carousel-btns">
+                <button class="carousel-btn" onclick="moveCarousel(-1)"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn" onclick="moveCarousel(1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" class="bg-light">
+        <h2 class="section-title reveal">Estamos Cerca</h2>
+        <p class="section-subtitle reveal">Vení a conocernos</p>
+
+        <div class="contact-grid reveal">
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div class="contact-details">
+                        <h4>Dirección</h4>
+                        <p>Av. Cabildo 2500, Belgrano<br>Buenos Aires, Argentina</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone-alt"></i>
+                    <div class="contact-details">
+                        <h4>Contacto</h4>
+                        <p>Tel: (011) 4555-8888<br>WA: +54 9 11 0000 0000</p>
+                    </div>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <div class="contact-details">
+                        <h4>Horarios Clínica y Pet Shop</h4>
+                        <p>Lunes a Sábados: 9:00 a 20:00 hs<br>Domingos: 10:00 a 14:00 hs<br><span style="color:var(--emergency-red);">Urgencias: 24 hs</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3285.4950456079934!2d-58.4608316!3d-34.5663116!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb5d625bd94cd%3A0xc6e4db47de38ffec!2sAv.%20Cabildo%202500%2C%20Buenos%20Aires!5e0!3m2!1ses!2sar!4v1683080000000!5m2!1ses!2sar" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <i class="fas fa-paw"></i> Clínica Veterinaria Amigos
+        </div>
+        <div class="footer-social">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <p style="font-size: 0.9rem; font-weight: 600;">&copy; 2026 Clínica Veterinaria Amigos. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.querySelector('i').classList.remove('fa-times');
+                menuBtn.querySelector('i').classList.add('fa-bars');
+            });
+        });
+
+        // Scroll Reveal
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+
+        // Booking Form Handling
+        function handleBooking(e) {
+            e.preventDefault();
+            const form = document.getElementById('bookingForm');
+            const successMsg = document.getElementById('booking-success');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            
+            // Simulate processing
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Procesando...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                form.style.display = 'none';
+                successMsg.style.display = 'block';
+                submitBtn.innerHTML = 'Confirmar Solicitud de Turno';
+                submitBtn.disabled = false;
+            }, 1000);
+        }
+
+        function resetForm() {
+            document.getElementById('bookingForm').reset();
+            document.getElementById('booking-success').style.display = 'none';
+            document.getElementById('bookingForm').style.display = 'block';
+        }
+
+        // Testimonial Carousel
+        let currentSlide = 0;
+        const track = document.getElementById('reviewTrack');
+        const slides = track.children;
+        const totalSlides = slides.length;
+
+        function moveCarousel(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            const translateX = -(currentSlide * 100);
+            track.style.transform = `translateX(${translateX}%)`;
+        }
+
+        setInterval(() => moveCarousel(1), 6000);
+
+        // Smooth Scrolling logic
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                
+                if(target) {
+                    const headerOffset = 110; // fixed nav + emergency bar approx height
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+      
+                    window.scrollTo({
+                         top: offsetPosition,
+                         behavior: "smooth"
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
